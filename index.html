@@ -87,6 +87,21 @@
   .nav__cta{background:var(--azul-profundo);padding:8px 16px;border-radius:999px;}
   .nav__cta:hover{background:var(--terracotta);}
   .nav__cart{background:none;border:none;color:var(--cream);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;gap:4px;}
+  .cart-icon-wrap{position:relative;display:inline-flex;}
+  .cart-badge{
+    position:absolute;top:-7px;right:-10px;min-width:17px;height:17px;padding:0 4px;
+    border-radius:999px;background:#E2574C;color:#fff;box-shadow:0 0 0 2px var(--ink);
+    font-family:'Baloo 2',sans-serif;font-weight:700;font-size:.68rem;line-height:17px;
+    text-align:center;display:none;transform:scale(1);
+  }
+  .cart-badge.is-visible{display:block;}
+  .cart-badge.is-bump{animation:cartBadgeBump .4s ease;}
+  @keyframes cartBadgeBump{
+    0%{transform:scale(1);}
+    35%{transform:scale(1.4);}
+    65%{transform:scale(.9);}
+    100%{transform:scale(1);}
+  }
   .nav__right{display:flex;align-items:center;gap:10px;}
   .nav__cart--mobile{display:none;}
   .nav__toggle{display:none;background:none;border:none;color:var(--cream);cursor:pointer;padding:6px;}
@@ -663,7 +678,10 @@
     <a href="#top" class="nav__brand">Maca &amp; Carlos</a>
     <div class="nav__right">
       <button class="nav__cart nav__cart--mobile" id="cartToggleMobile" aria-label="Ver carrito">
-        <svg class="ic"><use href="#ic-bag"/></svg> <span id="cartCountMobile">0</span>
+        <span class="cart-icon-wrap">
+          <svg class="ic"><use href="#ic-bag"/></svg>
+          <span class="cart-badge" id="cartCountMobile">0</span>
+        </span>
       </button>
       <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
         <svg class="ic" style="width:26px;height:26px"><use href="#ic-menu" id="navToggleIcon"/></svg>
@@ -681,7 +699,10 @@
       <a href="#regalos">Regalos</a>
       <a href="#rsvp" class="nav__cta">Confirmar</a>
       <button class="nav__cart" id="cartToggle" aria-label="Ver carrito">
-        <svg class="ic"><use href="#ic-bag"/></svg> <span id="cartCount">0</span>
+        <span class="cart-icon-wrap">
+          <svg class="ic"><use href="#ic-bag"/></svg>
+          <span class="cart-badge" id="cartCount">0</span>
+        </span>
       </button>
     </nav>
   </div>
@@ -715,7 +736,7 @@
     <p class="sign__date">05 · 12 · 2026</p>
   </div>
   <figure class="polaroid">
-    <img src="hero-propuesta.jpg" alt="La propuesta, Eilean Donan">
+    <img src="assets/couple/hero-propuesta.jpg" alt="La propuesta, Eilean Donan">
     <figcaption>¡Dijo que sí! 💍</figcaption>
   </figure>
 </section>
@@ -759,7 +780,7 @@
 <section class="section section--sand" id="historia">
   <div class="container story__grid">
     <div class="photo-frame">
-      <img src="historia.jpg" alt="Maca y Carlos">
+      <img src="assets/couple/historia.jpg" alt="Maca y Carlos">
     </div>
     <div>
       <p class="eyebrow"><svg class="ic"><use href="#ic-star"/></svg> Nuestra historia</p>
@@ -893,14 +914,14 @@
   </div>
   <div class="carousel container">
     <div class="carousel__viewport" id="carouselViewport">
-      <div class="carousel__slide"><img class="gallery__img" src="galeria-1.jpg" alt="Maca y Carlos en Zhangjiajie"></div>
-      <div class="carousel__slide"><img class="gallery__img" src="galeria-2.jpg" alt="Maca y Carlos en Zhangjiajie"></div>
-      <div class="carousel__slide"><img class="gallery__img" src="galeria-3.jpg" alt="Maca y Carlos en el castillo Eilean Donan"></div>
-      <div class="carousel__slide"><img class="gallery__img" src="galeria-4.jpg" alt="Maca y Carlos en Edimburgo"></div>
-      <div class="carousel__slide"><img class="gallery__img" src="galeria-5.jpg" alt="Maca y Carlos en Zhangjiajie"></div>
-      <div class="carousel__slide"><img class="gallery__img" src="galeria-6.jpg" alt="Maca y Carlos en el teleférico"></div>
-      <div class="carousel__slide"><img class="gallery__img" src="galeria-7.jpg" alt="Maca y Carlos en el teleférico"></div>
-      <div class="carousel__slide"><img class="gallery__img" src="galeria-8.jpg" alt="Maca y Carlos en Zhangjiajie"></div>
+      <div class="carousel__slide"><img class="gallery__img" src="assets/couple/galeria-1.jpg" alt="Maca y Carlos en Zhangjiajie"></div>
+      <div class="carousel__slide"><img class="gallery__img" src="assets/couple/galeria-2.jpg" alt="Maca y Carlos en Zhangjiajie"></div>
+      <div class="carousel__slide"><img class="gallery__img" src="assets/couple/galeria-3.jpg" alt="Maca y Carlos en el castillo Eilean Donan"></div>
+      <div class="carousel__slide"><img class="gallery__img" src="assets/couple/galeria-4.jpg" alt="Maca y Carlos en Edimburgo"></div>
+      <div class="carousel__slide"><img class="gallery__img" src="assets/couple/galeria-5.jpg" alt="Maca y Carlos en Zhangjiajie"></div>
+      <div class="carousel__slide"><img class="gallery__img" src="assets/couple/galeria-6.jpg" alt="Maca y Carlos en el teleférico"></div>
+      <div class="carousel__slide"><img class="gallery__img" src="assets/couple/galeria-7.jpg" alt="Maca y Carlos en el teleférico"></div>
+      <div class="carousel__slide"><img class="gallery__img" src="assets/couple/galeria-8.jpg" alt="Maca y Carlos en Zhangjiajie"></div>
       <button type="button" class="carousel-arrow" id="carouselArrow" aria-label="Ver siguiente foto">
         <svg class="ic"><use href="#ic-arrow"/></svg>
       </button>
@@ -1134,9 +1155,9 @@
   try{var t='__t__';localStorage.setItem(t,'1');localStorage.removeItem(t);}catch(e){useLS=false;}
   function readCart(){if(!useLS)return memoryCart;try{var r=localStorage.getItem(STORAGE_KEY);return r?JSON.parse(r):[];}catch(e){return memoryCart;}}
   function writeCart(items){if(!useLS){memoryCart=items;return;}try{localStorage.setItem(STORAGE_KEY,JSON.stringify(items));}catch(e){memoryCart=items;}}
-  function cartAdd(p){var items=readCart();var ex=items.find(function(i){return i.id===p.id;});if(ex){ex.qty+=1;}else{items.push({id:p.id,name:p.name,price:p.price,qty:1});}writeCart(items);renderCart();}
+  function cartAdd(p){var items=readCart();var ex=items.find(function(i){return i.id===p.id;});if(ex){ex.qty+=1;}else{items.push({id:p.id,name:p.name,price:p.price,qty:1});}writeCart(items);renderCart();bumpCartBadges();}
   function cartRemove(id){writeCart(readCart().filter(function(i){return i.id!==id;}));renderCart();}
-  function cartInc(id){var items=readCart();var it=items.find(function(i){return i.id===id;});if(!it)return;it.qty+=1;writeCart(items);renderCart();}
+  function cartInc(id){var items=readCart();var it=items.find(function(i){return i.id===id;});if(!it)return;it.qty+=1;writeCart(items);renderCart();bumpCartBadges();}
   function cartDec(id){var items=readCart();var it=items.find(function(i){return i.id===id;});if(!it)return;if(it.qty<=1){cartRemove(id);return;}it.qty-=1;writeCart(items);renderCart();}
   function cartTotal(){return readCart().reduce(function(s,i){return s+i.price*i.qty;},0);}
   function cartCount(){return readCart().reduce(function(s,i){return s+i.qty;},0);}
@@ -1179,11 +1200,25 @@
     });
   }
 
+  function bumpCartBadges(){
+    [document.getElementById('cartCount'),document.getElementById('cartCountMobile')].forEach(function(el){
+      if(!el)return;
+      el.classList.remove('is-bump');
+      void el.offsetWidth;
+      el.classList.add('is-bump');
+    });
+  }
   function renderCart(){
     var items=readCart();
-    document.getElementById('cartCount').textContent=cartCount();
+    var count=cartCount();
+    var cartCountEl=document.getElementById('cartCount');
+    cartCountEl.textContent=count;
+    cartCountEl.classList.toggle('is-visible',count>0);
     var cartCountMobileEl=document.getElementById('cartCountMobile');
-    if(cartCountMobileEl)cartCountMobileEl.textContent=cartCount();
+    if(cartCountMobileEl){
+      cartCountMobileEl.textContent=count;
+      cartCountMobileEl.classList.toggle('is-visible',count>0);
+    }
     document.getElementById('cartTotal').textContent=formatCLP(cartTotal());
     document.getElementById('modalTotal').textContent=formatCLP(cartTotal());
     var itemsEl=document.getElementById('cartItems');
