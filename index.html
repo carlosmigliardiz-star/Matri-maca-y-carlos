@@ -102,6 +102,17 @@
     65%{transform:scale(.9);}
     100%{transform:scale(1);}
   }
+  .nav-highlight{position:relative;}
+  .icon-dot-wrap{position:relative;display:inline-flex;}
+  .nav-dot{
+    position:absolute;top:-2px;right:-11px;width:7px;height:7px;border-radius:50%;
+    background:var(--mustard);animation:navDotPulse 2.4s ease-in-out infinite;
+  }
+  .icon-dot-wrap .nav-dot{top:-3px;right:-6px;}
+  @keyframes navDotPulse{
+    0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(197,154,74,.55);}
+    50%{transform:scale(1.2);box-shadow:0 0 0 5px rgba(197,154,74,0);}
+  }
   .nav__right{display:flex;align-items:center;gap:10px;}
   .nav__cart--mobile{display:none;}
   .nav__toggle{display:none;background:none;border:none;color:var(--cream);cursor:pointer;padding:6px;}
@@ -696,7 +707,7 @@
       <a href="#alojamiento">Alojamiento</a>
       <a href="#itinerario">Itinerario</a>
       <a href="#galeria">Galería</a>
-      <a href="#regalos">Regalos</a>
+      <a href="#regalos" class="nav-highlight">Regalos<span class="nav-dot" aria-hidden="true"></span></a>
       <a href="#rsvp" class="nav__cta">Confirmar</a>
       <button class="nav__cart" id="cartToggle" aria-label="Ver carrito">
         <span class="cart-icon-wrap">
@@ -715,7 +726,7 @@
   <a href="#alojamiento" data-section="alojamiento"><svg class="ic"><use href="#ic-bed"/></svg><span>Alojar</span></a>
   <a href="#itinerario" data-section="itinerario"><svg class="ic"><use href="#ic-music"/></svg><span>Día</span></a>
   <a href="#galeria" data-section="galeria"><svg class="ic"><use href="#ic-camera"/></svg><span>Fotos</span></a>
-  <a href="#regalos" data-section="regalos"><svg class="ic"><use href="#ic-gift"/></svg><span>Regalos</span></a>
+  <a href="#regalos" data-section="regalos" class="nav-highlight"><span class="icon-dot-wrap"><svg class="ic"><use href="#ic-gift"/></svg><span class="nav-dot" aria-hidden="true"></span></span><span>Regalos</span></a>
   <button type="button" class="floatnav__cta" id="floatRsvp"><svg class="ic"><use href="#ic-check"/></svg><span>Confirmar</span></button>
 </nav>
 
